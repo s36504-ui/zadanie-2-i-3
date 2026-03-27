@@ -1,0 +1,129 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f5;
+    color: #333;
+}
+
+/* header */
+header {
+    background: #1e3a5f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #000, 4px 4px 5px rgba(0,0,0,0.4);
+}
+
+header p {
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+}
+
+/* nav */
+nav ol {
+    list-style: none;
+}
+
+nav li {
+    display: inline;
+}
+
+nav li + li::before {
+    content: " → ";
+}
+
+/* informacje */
+.info {
+    text-align: center;
+    font-style: italic;
+}
+
+.required {
+    color: red;
+    font-weight: bold;
+}
+
+/* fieldsets'y */
+fieldset {
+    background: white;
+    border: 1px solid #ccc;
+    margin: 15px;
+    padding: 10px;
+}
+
+#osobowe {
+    background: #dfe9f3;
+}
+
+#adres {
+    background: #eee0ff;
+}
+
+#pref {
+    background: #e8f3e8;
+}
+
+legend {
+    font-weight: bold;
+}
+
+#pref legend {
+    font-style: italic;
+    text-transform: uppercase;
+    color: hsl(120,40%,30%);
+}
+
+/* wejscia */
+input, textarea, select {
+    font: inherit;
+    padding: 8px;
+}
+
+input[type="text"] { border: 1px solid #999; }
+input[type="email"] { border: 1px solid blue; }
+input[type="tel"] { border: 1px solid green; }
+input[type="password"] {
+    font-family: monospace;
+    letter-spacing: 3px;
+    border: 1px solid red;
+}
+input[type="date"] { border: 1px solid purple; }
+input[type="number"] { border: 1px solid orange; }
+input[type="url"] { border: 1px solid teal; }
+input[type="time"] { border: 1px solid brown; }
+input[type="color"] { border: 1px solid black; }
+
+/* czekboxy i radiale */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    font-style: italic;
+    margin-left: 10px;
+}
+
+/* przyciski */
+button[type="submit"] {
+    background: #1e3a5f;
+    color: white;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+button[type="reset"] {
+    background: #ccc;
+}
+
+/* paw */
+footer {
+    background: #1e3a5f;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+footer a {
+    color: lightblue;
+}

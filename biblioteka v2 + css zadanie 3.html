@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl">
+<link rel="stylesheet" href="stylesheet.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteka Akademicka — Rejestracja</title>
+    <link href='' rel="nofollow" type="text/css">
+</head>
+
+<body>
+
+<header>
+    <h1>BIBLIOTEKA AKADEMICKA</h1>
+    <p>Wiedza otwiera drzwi — zapisz się i otwieraj drzwi</p>
+</header>
+
+<nav>
+    <ol>
+        <li><a href=''>Strona główna</a></li>
+        <li><a href=''>Biblioteka Akademicka</a></li>
+        <li>Rejestracja czytelnika</li>
+    </ol>
+</nav>
+
+<main>
+
+<p class="info">
+Wypełnij poniższy formularz, aby uzyskać dostęp do zasobów biblioteki.
+Pola oznaczone <span class="required">*</span> są obowiązkowe.
+</p>
+
+<form action="rejestracja.php" method="post" enctype="multipart/form-data">
+
+<!-- formularz wykradania danych osobowych -->
+<fieldset id="osobowe">
+<legend>Dane osobowe</legend>
+
+<label for="imie">Imię: <span class="required">*</span></label><br>
+<input type="text" id="imie" required minlength="2" maxlength="50" placeholder="Wpisz imię"><br>
+
+<label for="nazwisko">Nazwisko: <span class="required">*</span></label><br>
+<input type="text" id="nazwisko" required maxlength="60" placeholder="Wpisz nazwisko"><br>
+
+<label for="email">Adres e-mail: <span class="required">*</span></label><br>
+<input type="email" id="email" required multiple><br>
+
+<label for="tel">Numer telefonu:</label><br>
+<input type="tel" id="tel" pattern="[0-9]{9}" placeholder="123456789"><br>
+
+<label for="data">Data urodzenia:</label><br>
+<input type="date" id="data" min="1900-01-01" max="2026-12-31"><br>
+
+<p>Płeć:</p>
+<input type="radio" id="k" name="plec"><label for="k">Kobieta</label>
+<input type="radio" id="m" name="plec"><label for="m">Mężczyzna</label>
+<input type="radio" id="i" name="plec"><label for="i">Inna</label><br>
+
+<label for="pesel">PESEL:</label><br>
+<input type="password" id="pesel" pattern="[0-9]{11}" autocomplete="off" placeholder="11 cyfr">
+
+</fieldset>
+
+<!-- adres potencjalnego włamania -->
+<fieldset id="adres">
+<legend>Adres</legend>
+
+<label for="ulica">Ulica i numer: <span class="required">*</span></label><br>
+<input type="text" id="ulica" required><br>
+
+<label for="kod">Kod pocztowy:</label><br>
+<input type="text" id="kod" pattern="[0-9]{2}-[0-9]{3}" placeholder="00-000"><br>
+
+<label for="miasto">Miasto:</label><br>
+<input list="miasta" id="miasto">
+<datalist id="miasta">
+<option>Warszawa</option>
+<option>Kraków</option>
+<option>Gdańsk</option>
+<option>Wrocław</option>
+<option>Poznań</option>
+<option>Łódź</option>
+</datalist><br>
+
+<label for="kraj">Kraj: <span class="required">*</span></label><br>
+<select id="kraj" required>
+<optgroup label="Europa">
+<option selected>Polska</option>
+<option>Niemcy</option>
+<option>Francja</option>
+<option>Hiszpania</option>
+</optgroup>
+<optgroup label="Świat">
+<option>USA</option>
+<option>Kanada</option>
+<option>Japonia</option>
+<option>Brazylia</option>
+</optgroup>
+</select>
+
+</fieldset>
+
+<!-- preferencje użytkownika -->
+<fieldset id="pref">
+<legend>Preferencje czytelnicze</legend>
+
+<p>Ulubione gatunki:</p>
+
+<input type="checkbox" id="g1"><label for="g1">Powieść</label>
+<input type="checkbox" id="g2"><label for="g2">Kryminały</label>
+<input type="checkbox" id="g3"><label for="g3">Fantasy</label>
+<input type="checkbox" id="g4"><label for="g4">Science Fiction</label>
+<input type="checkbox" id="g5"><label for="g5">Historia</label>
+<input type="checkbox" id="g6"><label for="g6">Popularnonaukowe</label><br>
+
+<label for="liczba">Książki/miesiąc:</label><br>
+<input type="number" id="liczba" min="1" max="20" value="3"><br>
+
+<label for="czas">Pora odwiedzin:</label><br>
+<input type="time" id="czas" min="07:00" max="22:00"><br>
+
+<label for="range">Aktywność:</label><br>
+<input type="range" id="range" min="0" max="10" value="5">
+<output>5</output><br>
+
+<label for="kolor">Kolor okładki:</label><br>
+<input type="color" id="kolor" value="#3498db"><br>
+
+<label for="url">Profil:</label><br>
+<input type="url" id="url" placeholder="https://"><br>
+
+<label for="plik">Zdjęcie:</label><br>
+<input type="file" id="plik" accept="image/png, image/jpeg"><br>
+
+<label for="txt">Uwagi:</label><br>
+<textarea id="txt" rows="5" cols="50" maxlength="500"></textarea>
+
+</fieldset>
+
+<label>Wypełnienie profilu:</label><br>
+<meter value="0.4" min="0" max="1"></meter>
+
+<label>Postęp weryfikacji:</label><br>
+<progress value="25" max="100"></progress>
+
+<br><br>
+
+<button type="submit">ZAREJESTRUJ SIĘ</button>
+<button type="reset">Wyczyść formularz</button>
+
+</form>
+
+</main>
+
+<footer>
+<p>© <time datetime="2026">2026</time> Biblioteka Akademicka</p>
+<p>Kontakt: <a href=''>s36504@pjwstk.edu.pl</a></p>
+</footer>
+
+</body>
+</html>

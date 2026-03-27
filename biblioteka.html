@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteka Akademicka — Rejestracja czytelnika</title>
+</head>
+<body>
+
+<h1>Biblioteka Akademicka — Rejestracja czytelnika</h1>
+
+<form action="rejestracja.php" method="post" enctype="multipart/form-data">
+
+    <!-- formulaż wykradania danych osobowych -->
+    <fieldset>
+        <legend>Dane osobowe</legend>
+
+        <label for="imie">Imię:</label><br>
+        <input type="text" id="imie" name="imie" required minlength="2" maxlength="50" placeholder="Wpisz imię" autofocus><br><br>
+
+        <label for="nazwisko">Nazwisko:</label><br>
+        <input type="text" id="nazwisko" name="nazwisko" required maxlength="60" placeholder="Wpisz nazwisko"><br><br>
+
+        <label for="email">Adres e-mail:</label><br>
+        <input type="email" id="email" name="email" required multiple placeholder="adres@example.com"><br><br>
+
+        <label for="telefon">Numer telefonu:</label><br>
+        <input type="tel" id="telefon" name="telefon" pattern="[0-9]{9}" placeholder="123456789"><br><br>
+
+        <label for="data">Data urodzenia:</label><br>
+        <input type="date" id="data" name="data" min="1900-01-01" max="2026-12-31"><br><br>
+
+        <label>Płeć:</label><br>
+        <input type="radio" id="kobieta" name="plec" value="kobieta">
+        <label for="kobieta">Kobieta</label>
+
+        <input type="radio" id="mezczyzna" name="plec" value="mezczyzna">
+        <label for="mezczyzna">Mężczyzna</label>
+
+        <input type="radio" id="inna" name="plec" value="inna">
+        <label for="inna">Inna</label><br><br>
+
+        <label for="pesel">Numer PESEL:</label><br>
+        <input type="password" id="pesel" name="pesel" pattern="[0-9]{11}" autocomplete="off" placeholder="11 cyfr"><br>
+
+    </fieldset>
+
+    <br>
+
+    <!-- adres -->
+    <fieldset>
+        <legend>Adres</legend>
+
+        <label for="ulica">Ulica i numer:</label><br>
+        <input type="text" id="ulica" name="ulica" required placeholder="np. ul. Książkowa 5/10"><br><br>
+
+        <label for="kod">Kod pocztowy:</label><br>
+        <input type="text" id="kod" name="kod" pattern="[0-9]{2}-[0-9]{3}" placeholder="00-000"><br><br>
+
+        <label for="miasto">Miasto:</label><br>
+        <input list="miasta" id="miasto" name="miasto">
+        <datalist id="miasta">
+            <option value="Warszawa">
+            <option value="Kraków">
+            <option value="Gdańsk">
+            <option value="Wrocław">
+            <option value="Poznań">
+            <option value="Łódź">
+        </datalist><br><br>
+
+        <label for="kraj">Kraj:</label><br>
+        <select id="kraj" name="kraj" required>
+            <optgroup label="Europa">
+                <option value="polska" selected>Polska</option>
+                <option value="niemcy">Niemcy</option>
+                <option value="francja">Francja</option>
+                <option value="hiszpania">Hiszpania</option>
+            </optgroup>
+            <optgroup label="Świat">
+                <option value="usa">USA</option>
+                <option value="kanada">Kanada</option>
+                <option value="japonia">Japonia</option>
+                <option value="brazylia">Brazylia</option>
+            </optgroup>
+        </select>
+
+    </fieldset>
+
+    <br>
+
+    <!-- swoje preferencje -->
+    <fieldset>
+        <legend>Preferencje czytelnicze</legend>
+
+        <label>Ulubione gatunki literackie:</label><br>
+
+        <input type="checkbox" id="powiesc" name="gatunek" value="powiesc">
+        <label for="powiesc">Powieść</label>
+
+        <input type="checkbox" id="kryminal" name="gatunek" value="kryminal">
+        <label for="kryminal">Kryminały</label>
+
+        <input type="checkbox" id="fantasy" name="gatunek" value="fantasy">
+        <label for="fantasy">Fantasy</label>
+
+        <input type="checkbox" id="scifi" name="gatunek" value="scifi">
+        <label for="scifi">Science Fiction</label>
+
+        <input type="checkbox" id="historia" name="gatunek" value="historia">
+        <label for="historia">Historia</label>
+
+        <input type="checkbox" id="popularnonaukowe" name="gatunek" value="popularnonaukowe">
+        <label for="popularnonaukowe">Popularnonaukowe</label><br><br>
+
+        <label for="liczba">Liczba wypożyczanych książek miesięcznie:</label><br>
+        <input type="number" id="liczba" name="liczba" min="1" max="20" step="1" value="3"><br><br>
+
+        <label for="czas">Preferowana pora odwiedzin:</label><br>
+        <input type="time" id="czas" name="czas" min="07:00" max="22:00"><br><br>
+
+        <label for="aktywnosc">Aktywność czytelnicza (0–10):</label><br>
+        <input type="range" id="aktywnosc" name="aktywnosc" min="0" max="10" step="1" value="5">
+        <output for="aktywnosc">5</output><br><br>
+
+        <label for="kolor">Ulubiony kolor okładki:</label><br>
+        <input type="color" id="kolor" name="kolor" value="#3498db"><br><br>
+
+        <label for="profil">Link do profilu czytelnika:</label><br>
+        <input type="url" id="profil" name="profil" placeholder="https://"><br><br>
+
+        <label for="zdjecie">Zdjęcie legitymacyjne:</label><br>
+        <input type="file" id="zdjecie" name="zdjecie" accept="image/png, image/jpeg"><br><br>
+
+        <label for="uwagi">Komentarz / uwagi:</label><br>
+        <textarea id="uwagi" name="uwagi" rows="5" cols="50" maxlength="500" placeholder="Wpisz dodatkowe uwagi..."></textarea>
+
+    </fieldset>
+
+    <br>
+
+    <!-- mierniki profila -->
+    <label for="meter">Wypełnienie profilu:</label><br>
+    <meter id="meter" value="0.4" min="0" max="1" low="0.3" high="0.7" optimum="0.9"></meter><br><br>
+
+    <label for="progress">Postęp weryfikacji konta:</label><br>
+    <progress id="progress" value="25" max="100"></progress><br><br>
+
+    <!-- klikacze -->
+    <button type="submit">Zarejestruj się</button>
+    <button type="reset">Wyczyść formularz</button>
+
+</form>
+
+</body>
+</html>
